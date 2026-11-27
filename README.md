@@ -1,9 +1,6 @@
 # xCAD Protocol — Multi-Chain RWA-Backed Synthetic CAD Rails
 
-![Canonical Registry](https://shields.io)
-![Target Networks](https://shields.io)
-![Compliance](https://shields.io)
-![License](https://shields.io)
+> **Canonical Registry:** `Stellar` &nbsp;|&nbsp; **Expansion:** `XRPL` • `Cronos EVM` • `Arbitrum` • `Cardano` &nbsp;|&nbsp; **Compliance:** `Didit AML API` &nbsp;|&nbsp; **License:** `MIT`
 
 **Website:** [https://xcad.cc](https://xcad.cc)  
 **Canonical Settlement Registry:** Stellar Mainnet  
