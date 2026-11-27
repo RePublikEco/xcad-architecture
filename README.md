@@ -1,5 +1,10 @@
 # xCAD Protocol — Multi-Chain RWA-Backed Synthetic CAD Rails
 
+![Canonical Registry](https://shields.io)
+![Target Networks](https://shields.io)
+![Compliance](https://shields.io)
+![License](https://shields.io)
+
 **Website:** [https://xcad.cc](https://xcad.cc)  
 **Canonical Settlement Registry:** Stellar Mainnet  
 **Target Liquidity Networks:** XRP Ledger (XRPL), Cronos EVM, Ethereum L2s (Arbitrum/Base), Cardano
@@ -33,15 +38,26 @@ Rather than relying on centralized fiat reserves, xCAD deploys **multi-asset RWA
 
 xCAD uses a **Canonical Hub-and-Spoke Lock-and-Mint Architecture**, utilizing Stellar as a deterministic settlement registry while deploying custom RWA liquidity engines tailored to each target network:
 
-```text
-               [ STELLAR NETWORK (Canonical Registry) ]
-               Canonical xCAD & RWA Asset Issuance Layer
-                                  │
-          ┌───────────────────────┼───────────────────────┐
-          ▼                       ▼                       ▼
-   [ XRPL MAINNET ]      [ CRONOS EVM & L2s ]        [ CARDANO ]
-   Native Issued Asset   Canonical ERC-20 +       Aiken Validator +
-  + Protocol AMM Rails  6-Asset Weighted Vault   State Thread Token
+```mermaid
+flowchart TD
+    subgraph STELLAR["1. Canonical Settlement Registry (Stellar)"]
+        A[("Native xCAD + RWA Suite\n(UCC • UCS • UCR • UCN • ROOF)")]
+    end
+
+    subgraph RELAYER["2. Cross-Chain Bridge & Compliance Layer"]
+        B{"Didit API\nReal-Time AML & Wallet Screening"}
+    end
+
+    subgraph DESTINATIONS["3. Destination RWA Liquidity Rails"]
+        C["XRPL Mainnet\nIssued Asset (RequireAuth) + Protocol AMM"]
+        D["Cronos EVM & Arbitrum\nERC-20 + 6-Asset Weighted RWA Vault"]
+        E["Cardano Mainnet\nAiken Validator + State Thread Token"]
+    end
+
+    A -->|Lock / State Proof| B
+    B -->|Verified Clean Wallet| C
+    B -->|Verified Clean Wallet| D
+    B -->|Verified Clean Wallet| E
 ```
 
 ### 1. XRP Ledger (XRPL Mainnet)
@@ -50,7 +66,17 @@ xCAD uses a **Canonical Hub-and-Spoke Lock-and-Mint Architecture**, utilizing St
 
 ### 2. EVM Networks (Cronos EVM, Arbitrum, XRPL EVM Sidechain)
 * **Canonical ERC-20 Bridge:** Solidity lock-and-mint contracts with automated hourly rate-limit circuit breakers.
-* **6-Asset Weighted RWA Vault:** Deploys Balancer-style weighted AMM architecture (`50% xCAD / 15% ROOF / 10% UCC / 10% UCN / 10% UCS / 5% UCR`) to concentrate TVL, unlock direct RWA-to-CAD swaps, and generate automated arbitrage yield.
+* **6-Asset Weighted RWA Vault:** Deploys Balancer-style weighted AMM architecture to concentrate TVL, unlock direct RWA-to-CAD swaps, and generate automated arbitrage yield:
+
+```mermaid
+pie title xCAD 6-Asset Weighted RWA Liquidity Vault
+    "xCAD (Synthetic CAD)" : 50
+    "ROOF (Real Estate Credit)" : 15
+    "UCC (Physical Gold)" : 10
+    "UCN (Bitcoin Reserve)" : 10
+    "UCS (Physical Silver)" : 10
+    "UCR (Crude Oil)" : 5
+```
 
 ### 3. Cardano (eUTXO Ledger)
 * **Aiken Smart Contracts:** Uses a **State Thread Token (STT)** attached to a global state UTXO with inline datums to prevent concurrency collisions during cross-chain mint/burn cycles.
